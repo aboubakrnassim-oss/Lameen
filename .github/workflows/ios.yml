@@ -1,0 +1,55 @@
+name: iOS (build - no codesign)
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: mobile_app
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter doctor
+        run: flutter doctor -v
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Install CocoaPods
+        run: |
+          sudo gem install cocoapods
+          pod --version
+
+      - name: Pod install
+        run: |
+          cd ios
+          pod repo update
+          pod install
+
+      - name: Build iOS (release, no codesign)
+        run: flutter build ios --release --no-codesign
+
+      - name: Archive build output
+        run: |
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent "build/ios/iphoneos" "artifacts/iphoneos.zip"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-iphoneos-no-codesign
+          path: mobile_app/artifacts/iphoneos.zip
+

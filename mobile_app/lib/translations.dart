@@ -1,0 +1,256 @@
+library;
+
+// Variable globale modifiable
+String currentLanguage = 'fr';
+
+// Fonction de traduction
+String t(String key) {
+  return _localizedValues[currentLanguage]?[key] ?? key;
+}
+
+// Fonction pour changer la langue (utilitaire)
+void changeLanguage(String lang) {
+  currentLanguage = lang;
+}
+
+// Listes de données (Métiers)
+List<String> getSpecialties() {
+  if (currentLanguage == 'ar') {
+    return [
+      'الكهرباء',
+      'السباكة',
+      'النجارة',
+      'الصباغة',
+      'البناء',
+      'الحدادة',
+      'البستنة',
+      'التنظيف',
+      'نقل الأثاث',
+      'تكييف الهواء',
+      'الإعلاميات',
+      'أخرى',
+    ];
+  }
+  return [
+    'Électricité',
+    'Plomberie',
+    'Menuiserie',
+    'Peinture',
+    'Maçonnerie',
+    'Soudure',
+    'Jardinage',
+    'Ménage',
+    'Déménagement',
+    'Climatisation',
+    'Informatique',
+    'Autre',
+  ];
+}
+
+// Listes de données (Villes)
+List<String> getCities() {
+  if (currentLanguage == 'ar') {
+    return [
+      'الدار البيضاء',
+      'الرباط',
+      'مراكش',
+      'فاس',
+      'طنجة',
+      'أكادير',
+      'مكناس',
+      'وجدة',
+      'القنيطرة',
+      'تطوان',
+      'سلا',
+      'تمارة',
+      'آسفي',
+      'المحمدية',
+      'الجديدة',
+      'بني ملال',
+      'الناظور',
+      'خريبكة',
+      'سطات',
+      'العيون',
+      'الداخلة',
+      'أخرى',
+    ];
+  }
+  return [
+    'Casablanca',
+    'Rabat',
+    'Marrakech',
+    'Fès',
+    'Tanger',
+    'Agadir',
+    'Meknès',
+    'Oujda',
+    'Kenitra',
+    'Tétouan',
+    'Salé',
+    'Temara',
+    'Safi',
+    'Mohammedia',
+    'El Jadida',
+    'Beni Mellal',
+    'Nador',
+    'Khouribga',
+    'Settat',
+    'Laâyoune',
+    'Dakhla',
+    'Autre',
+  ];
+}
+
+// DICTIONNAIRE DE TRADUCTION COMPLET
+const Map<String, Map<String, String>> _localizedValues = {
+  'fr': {
+    'app_title': 'Ana M3allem',
+    'login': 'Se connecter',
+    'signup': 'S\'inscrire',
+    'email': 'Email',
+    'phone': 'Téléphone',
+    'password': 'Mot de passe',
+    'no_account': 'Pas encore de compte ? Créer un compte',
+    'role_client': 'Je suis Client',
+    'role_artisan': 'Je suis Professionnel',
+    'full_name': 'Nom complet',
+    'company_name': 'Raison sociale',
+    'city': 'Ville',
+    'select_city': 'Sélectionnez une ville',
+    'add_city': 'Ajouter cette ville',
+    'register': 'Suivant',
+    'market': 'Marché',
+    'my_ads': 'Mes annonces', // Utilisé dans les onglets
+    'directory': 'Annuaire', // ✅ Ajouté pour l'onglet 2
+    'in_progress': 'En cours',
+    'history': 'Historique',
+    'profile': 'Profil', // Utilisé dans les onglets
+    'logout': 'Déconnexion',
+    'publish': 'Publier',
+    'edit': 'Modifier', // ✅ Ajouté pour le bouton modification
+    'delete': 'Supprimer',
+    'validate': 'Valider',
+    'cancel': 'Annuler',
+    'loading': 'Chargement...',
+    'select_specialty': 'Sélectionnez vos spécialités',
+    'choose_specialty': 'Choisir une spécialité',
+    'description': 'Description',
+    'address': 'Adresse',
+    'job_type': 'Type de demande',
+    'urgent': 'Urgent',
+    'devis': 'Demande de devis',
+    'tender': 'Appel d\'offre',
+    'settings': 'Paramètres',
+    'change_language': 'Changer la langue',
+    'language_current': 'Français',
+    'help': 'Aide & Support',
+    'account_info': 'Informations du compte',
+    'verify_phone': 'Vérification du numéro',
+    'enter_code': 'Entrez le code reçu par SMS',
+    'resend_code': 'Renvoyer le code',
+    'verify': 'Vérifier & Créer',
+    'otp_sent': 'Code envoyé !',
+    'type_individual': 'Particulier',
+    'type_company': 'Société',
+    'delete_ad': 'Supprimer l\'annonce',
+    'confirm_delete': 'Voulez-vous vraiment supprimer cette annonce ?',
+    'portfolio': 'Portfolio (Réalisations)',
+    'add_photo': 'Ajouter une photo',
+    'reviews': 'Avis & Notes',
+    'verified_account': 'Compte Vérifié',
+    'get_verified': 'Demander la certification',
+    'verification_desc': 'Envoyez vos documents pour obtenir le badge.',
+    'upload_docs': 'Envoyer le dossier',
+    'no_reviews': 'Aucun avis pour le moment',
+    'photo_profile': 'Photo de profil',
+    'photo_logo': 'Logo de la société',
+    'doc_missing': 'Veuillez joindre tous les documents requis',
+
+    // DOCUMENTS
+    'doc_selfie': 'Votre photo (Selfie)',
+    'doc_cin_recto': 'CIN (Recto)',
+    'doc_cin_verso': 'CIN (Verso)',
+    'lbl_workshop_address': 'Adresse de l\'atelier (ou Domicile)',
+    'doc_workshop_photo': 'Photo de l\'atelier',
+    'doc_model7': 'Modèle 7 (Registre Commerce)',
+    'doc_statutes': 'Statuts de la société',
+    'doc_tax': 'Attestation Taxe Pro (TP)',
+    'lbl_hq_address': 'Adresse du Siège Social',
+    'doc_hq_photo': 'Photo du Siège / Atelier',
+  },
+  'ar': {
+    'app_title': 'أنا معلم',
+    'login': 'تسجيل الدخول',
+    'signup': 'تسجيل',
+    'email': 'البريد الإلكتروني',
+    'phone': 'رقم الهاتف',
+    'password': 'كلمة المرور',
+    'no_account': 'ليس لديك حساب؟ إنشاء حساب',
+    'role_client': 'أنا زبون',
+    'role_artisan': 'أنا حرفي',
+    'full_name': 'الاسم الكامل',
+    'company_name': 'اسم الشركة (Raison Sociale)',
+    'city': 'المدينة',
+    'select_city': 'اختر المدينة',
+    'add_city': 'أضف هذه المدينة',
+    'register': 'التالي',
+    'market': 'السوق',
+    'my_ads': 'إعلاناتي',
+    'directory': 'دليل الحرفيين', // ✅ Ajouté
+    'in_progress': 'جاري العمل',
+    'history': 'السجل',
+    'profile': 'حسابي',
+    'logout': 'تسجيل الخروج',
+    'publish': 'نشر',
+    'edit': 'تعديل', // ✅ Ajouté
+    'delete': 'حذف',
+    'validate': 'تأكيد',
+    'cancel': 'إلغاء',
+    'loading': 'جاري التحميل...',
+    'select_specialty': 'اختر تخصصاتك',
+    'choose_specialty': 'اختر تخصصًا',
+    'description': 'الوصف',
+    'address': 'العنوان',
+    'job_type': 'نوع الطلب',
+    'urgent': 'مستعجل',
+    'devis': 'طلب تسعير',
+    'tender': 'مناقصة',
+    'settings': 'الإعدادات',
+    'change_language': 'تغيير اللغة',
+    'language_current': 'العربية',
+    'help': 'المساعدة والدعم',
+    'account_info': 'معلومات الحساب',
+    'verify_phone': 'التحقق من الرقم',
+    'enter_code': 'أدخل الرمز الذي وصلك',
+    'resend_code': 'إعادة إرسال الرمز',
+    'verify': 'تحقق وإنشاء الحساب',
+    'otp_sent': 'تم إرسال الرمز!',
+    'type_individual': 'شخصي',
+    'type_company': 'شركة',
+    'delete_ad': 'حذف الإعلان',
+    'confirm_delete': 'هل أنت متأكد من حذف هذا الإعلان؟',
+    'portfolio': 'معرض الأعمال',
+    'add_photo': 'أضف صورة',
+    'reviews': 'التقييمات والآراء',
+    'verified_account': 'حساب موثق',
+    'get_verified': 'طلب التوثيق',
+    'verification_desc': 'أرسل الوثائق للحصول على الشارة.',
+    'upload_docs': 'إرسال الملف',
+    'no_reviews': 'لا توجد تقييمات بعد',
+    'photo_profile': 'صورة الملف الشخصي',
+    'photo_logo': 'شعار الشركة',
+    'doc_missing': 'يرجى إرفاق جميع الوثائق المطلوبة',
+
+    // DOCUMENTS
+    'doc_selfie': 'صورة شخصية (سيلفي)',
+    'doc_cin_recto': 'بطاقة التعريف (وجه)',
+    'doc_cin_verso': 'بطاقة التعريف (ظهر)',
+    'lbl_workshop_address': 'عنوان الورشة (أو السكن)',
+    'doc_workshop_photo': 'صورة الورشة',
+    'doc_model7': 'النموذج 7 (السجل التجاري)',
+    'doc_statutes': 'القانون الأساسي (Statuts)',
+    'doc_tax': 'شهادة الضريبة المهنية (TP)',
+    'lbl_hq_address': 'عنوان المقر الاجتماعي',
+    'doc_hq_photo': 'صورة المقر / الورشة',
+  },
+};
